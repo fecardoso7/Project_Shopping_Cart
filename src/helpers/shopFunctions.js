@@ -125,10 +125,10 @@ export const createProductElement = ({ id, title, thumbnail, price }) => {
 
   cartButton.addEventListener('click', async () => {
     saveCartID(id);
-    const data = await fetchProduct(id);
-    const li = createCartProductElement(data);
-    const ol = document.querySelector('.cart__products');
-    ol.appendChild(li);
+    const productCart = await fetchProduct(id);
+    const cart = document.querySelector('.cart__products');
+    const getProduct = createCartProductElement(productCart);
+    cart.appendChild(getProduct);
   });
 
   return section;

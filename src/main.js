@@ -1,39 +1,44 @@
 import { searchCep } from './helpers/cepFunctions';
-import { fetchProduct, fetchProductsList } from './helpers/fetchFunctions';
 import { createProductElement } from './helpers/shopFunctions';
 import './style.css';
 
 document.querySelector('.cep-button').addEventListener('click', searchCep);
 
 // Requisito 3, 4 e 5.
-const pageLoading = () => {
+
+// 4° requisito.
+const textoCarregando = () => {
   const p = document.createElement('p');
-  const products = document.querySelector('.products');
+  const sectionProducts = document.querySelector('.products');
   p.innerHTML = 'carregando...';
   p.classList.add('loading');
-  products.appendChild(p);
+  sectionProducts.appendChild(p);
 };
-const removeText = () => {
+
+const delLoadingText = () => {
   const p = document.querySelector('.loading');
   p.remove();
 };
-const loadingProducts = async () => {
-  pageLoading();
-  const products = document.querySelector('.products');
+
+// 3° requisito.
+const productsLoad = async () => {
+  textoCarregando();
+  const sectionProducts = document.querySelector('.products');
   try {
-    const listProduct = await fetchProductsList('computador');
-    listProduct.forEach((product) => {
+    const arrayProducts = await fetchProductsList('computador');
+    arrayProducts.forEach((product) => {
       const section = createProductElement(product);
-      products.appendChild(section);
+      sectionProducts.appendChild(section);
     });
   } catch {
-    const paragraph = document.createElement('p');
-    paragraph.innerHTML = 'Algum erro ocorreu, recarregue a página e tente novamente';
-    paragraph.classList.add('error');
-    sectionProducts.appendChild(paragraph);
+    const p = document.createElement('p');
+    p.innerHTML = 'Algum erro ocorreu, recarregue a página e tente novamente';
+    p.classList.add('error');
+    sectionProducts.appendChild(p);
   }
-  removeText();
+  delLoadingText();
 };
+
 window.onload = () => {
-  loadingProducts();
+  productsLoad();
 };
