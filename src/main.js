@@ -1,44 +1,64 @@
-import { searchCep } from './helpers/cepFunctions';
-import { createProductElement } from './helpers/shopFunctions';
 import './style.css';
+import { createCartProductElement, createProductElement } from './helpers/shopFunctions';
+import { fetchProduct, fetchProductsList } from './helpers/fetchFunctions';
+import { getSavedCartIDs, saveCartID } from './helpers/cartFunctions';
 
 document.querySelector('.cep-button').addEventListener('click', searchCep);
 
-// Requisito 3, 4 e 5.
+const products = document.querySelector('.products');
 
-// 4° requisito.
-const textoCarregando = () => {
-  const p = document.createElement('p');
-  const sectionProducts = document.querySelector('.products');
-  p.innerHTML = 'carregando...';
-  p.classList.add('loading');
-  sectionProducts.appendChild(p);
+const createProductsList = async () => {
+  const result = await fetchProductsList('computador');
+  result.map((produto) => products.appendChild(createProductElement(produto)));
 };
 
-const delLoadingText = () => {
-  const p = document.querySelector('.loading');
-  p.remove();
+const loadingText = () => {
+  const loading = document.createElement('h1');
+  loading.className = 'loading';
+  loading.innerHTML = 'Carregando...';
+  products.appendChild(loading);
 };
 
-// 3° requisito.
-const productsLoad = async () => {
-  textoCarregando();
-  const sectionProducts = document.querySelector('.products');
+const removeLoading = () => {
+  const loading = document.querySelector('.loading');
+  products.removeChild(loading);
+};
+
+const loadingScreen = async () => {
   try {
-    const arrayProducts = await fetchProductsList('computador');
-    arrayProducts.forEach((product) => {
-      const section = createProductElement(product);
-      sectionProducts.appendChild(section);
-    });
-  } catch {
-    const p = document.createElement('p');
-    p.innerHTML = 'Algum erro ocorreu, recarregue a página e tente novamente';
-    p.classList.add('error');
-    sectionProducts.appendChild(p);
+    loadingText();
+    await createProductsList();
+    removeLoading();
+  } catch (error) {
+    const erro = document.createElement('h1');
+    erro.className = 'error';
+    erro.innerText = 'Algum erro ocorreu, recarregue a página e tente novamente';
+    return products.appendChild(erro);
   }
-  delLoadingText();
 };
 
-window.onload = () => {
-  productsLoad();
+const buttonsAdd = async () => {
+  await loadingScreen();
+  const allButtons = document.querySelectorAll('.product__add');
+  const cart = document.querySelector('.cart__products');
+
+  allButtons.forEach((button) => button.addEventListener('click', async () => {
+    console.log(button);
+    const product = button.parentNode;
+    const idProduct = product.firstChild.innerHTML;
+    saveCartID(idProduct);
+    const productInfo = await fetchProduct(idProduct);
+    console.log(productInfo);
+    cart.appendChild(createCartProductElement(productInfo));
+  }));
 };
+
+window.addEventListener('load', async () => {
+  await buttonsAdd();
+  const cartItems = await getSavedCartIDs();
+  cartItems.map(async (item) => {
+    const productInfo = await fetchProduct(item);
+    const cart = document.querySelector('.cart__products');
+    cart.appendChild(createCartProductElement(productInfo));
+  });
+});
