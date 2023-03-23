@@ -1,4 +1,4 @@
-import { removeCartID } from './cartFunctions';
+import { removeCartID, saveCartID } from './cartFunctions';
 
 // Esses comentários que estão antes de cada uma das funções são chamados de JSdoc,
 // experimente passar o mouse sobre o nome das funções e verá que elas possuem descrições!
@@ -122,6 +122,14 @@ export const createProductElement = ({ id, title, thumbnail, price }) => {
     'Adicionar ao carrinho!',
   );
   section.appendChild(cartButton);
+
+  cartButton.addEventListener('click', async () => {
+    saveCartID(id);
+    const cartProducts = document.querySelector('.cart__products');
+    const productData = await fetchProduct(id);
+    const getProduct = createCartProductElement(productData);
+    cartProducts.appendChild(getProduct);
+  });
 
   return section;
 };
