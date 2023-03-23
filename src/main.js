@@ -15,3 +15,36 @@ const productListning = async () => {
   });
 };
 productListning();
+
+const charging = () => {
+  const carregando = document.createElement('h1');
+  carregando.innerHTML = 'Carregando...';
+  carregando.classList.add('loading');
+  productListning.appendChild(loading);
+};
+
+const loadingDel = () => {
+  const carregando = document.querySelector('.loading');
+  carregando.remove();
+};
+
+const productsList = async () => {
+  charging();
+  try {
+    const productsFilter = await fetchProductsList('computador');
+    productsFilter.forEach((element) => {
+      const showProduct = createProductElement(element);
+      productListning.appendChild(showProduct);
+    });
+  } catch {
+    const carregando = document.createElement('span');
+    carregando.innerHTML = 'Algum erro ocorreu, recarregue a página e tente novamente';
+    carregando.className = 'error';
+    productListning.appendChild(carregando);
+  }
+  loadingDel();
+};
+
+window.onload = () => {
+  productsList();
+};
