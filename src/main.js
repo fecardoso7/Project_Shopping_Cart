@@ -5,36 +5,35 @@ import './style.css';
 
 document.querySelector('.cep-button').addEventListener('click', searchCep);
 
-// Requisito 3
-const products = document.querySelector('.products');
-
-const productListning = async () => {
-  const productsList = await fetchProductsList('computador');
-  productsList.forEach((product) => {
-    products.appendChild(createProductElement(product));
-  });
+// Requisito 3, 4 e 5.
+const pageLoading = () => {
+  const p = document.createElement('p');
+  const products = document.querySelector('.products');
+  p.innerHTML = 'carregando...';
+  p.classList.add('loading');
+  products.appendChild(p);
 };
-productListning();
-
-// 3° requisito - Listagem de produtos
-const productsList = async () => {
-  textload();
-  const productsSec = document.querySelector('.products');
+const removeLoading = () => {
+  const p = document.querySelector('.loading');
+  p.remove();
+};
+const loadingProducts = async () => {
+  pageLoading();
+  const products = document.querySelector('.products');
   try {
-    const arrayProducts = await fetchProductsList('computador');
-    arrayProducts.forEach((product) => {
+    const pList = await fetchProductsList('computador');
+    pList.forEach((product) => {
       const section = createProductElement(product);
-      productsSec.appendChild(section);
+      products.appendChild(section);
     });
   } catch {
-    const p = document.createElement('p');
-    p.innerHTML = 'Algum erro ocorreu, recarregue a página e tente novamente';
-    p.classList.add('error');
-    productsSec.appendChild(p);
+    const paragraph = document.createElement('p');
+    paragraph.innerHTML = 'Algum erro ocorreu, recarregue a página e tente novamente';
+    paragraph.classList.add('error');
+    sectionProducts.appendChild(paragraph);
   }
-  removeLoadingText();
+  removeLoading();
 };
-
 window.onload = () => {
-  productsList();
+  loadingProducts();
 };
