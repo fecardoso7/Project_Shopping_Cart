@@ -1,5 +1,5 @@
 import { searchCep } from './helpers/cepFunctions';
-import { fetchProductsList } from './helpers/fetchFunctions';
+import { fetchProduct, fetchProductsList } from './helpers/fetchFunctions';
 import { createProductElement } from './helpers/shopFunctions';
 import './style.css';
 
@@ -13,7 +13,7 @@ const pageLoading = () => {
   p.classList.add('loading');
   products.appendChild(p);
 };
-const removeLoading = () => {
+const removeText = () => {
   const p = document.querySelector('.loading');
   p.remove();
 };
@@ -21,8 +21,8 @@ const loadingProducts = async () => {
   pageLoading();
   const products = document.querySelector('.products');
   try {
-    const pList = await fetchProductsList('computador');
-    pList.forEach((product) => {
+    const listProduct = await fetchProductsList('computador');
+    listProduct.forEach((product) => {
       const section = createProductElement(product);
       products.appendChild(section);
     });
@@ -32,7 +32,7 @@ const loadingProducts = async () => {
     paragraph.classList.add('error');
     sectionProducts.appendChild(paragraph);
   }
-  removeLoading();
+  removeText();
 };
 window.onload = () => {
   loadingProducts();
