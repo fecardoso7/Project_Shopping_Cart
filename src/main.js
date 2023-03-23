@@ -16,33 +16,23 @@ const productListning = async () => {
 };
 productListning();
 
-const charging = () => {
-  const carregando = document.createElement('h1');
-  carregando.innerHTML = 'Carregando...';
-  carregando.classList.add('loading');
-  productListning.appendChild(loading);
-};
-
-const loadingDel = () => {
-  const carregando = document.querySelector('.loading');
-  carregando.remove();
-};
-
+// 3° requisito - Listagem de produtos
 const productsList = async () => {
-  charging();
+  textload();
+  const productsSec = document.querySelector('.products');
   try {
-    const productsFilter = await fetchProductsList('computador');
-    productsFilter.forEach((element) => {
-      const showProduct = createProductElement(element);
-      productListning.appendChild(showProduct);
+    const arrayProducts = await fetchProductsList('computador');
+    arrayProducts.forEach((product) => {
+      const section = createProductElement(product);
+      productsSec.appendChild(section);
     });
   } catch {
-    const carregando = document.createElement('span');
-    carregando.innerHTML = 'Algum erro ocorreu, recarregue a página e tente novamente';
-    carregando.className = 'error';
-    productListning.appendChild(carregando);
+    const p = document.createElement('p');
+    p.innerHTML = 'Algum erro ocorreu, recarregue a página e tente novamente';
+    p.classList.add('error');
+    productsSec.appendChild(p);
   }
-  loadingDel();
+  removeLoadingText();
 };
 
 window.onload = () => {
