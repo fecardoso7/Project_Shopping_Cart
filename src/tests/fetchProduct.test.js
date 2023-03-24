@@ -16,12 +16,12 @@ describe('Teste a função fetchProduct', () => {
     expect(fetch).toHaveBeenCalled();
   });
 
-  it('Teste se, ao chamar a função fetchProduct com o argumento do produto MLB1405519561 a funcao utiliza o end point correto', async () => {
+  it('Testa se ao chamar a função fetchProduct com o argumento do produto MLB1405519561 a funcao utiliza o end point correto', async () => {
     await fetchProduct('MLB1405519561');
     expect(fetch).toHaveBeenCalledWith("https://api.mercadolibre.com/items/MLB1405519561");
   });
 
-  it('Verifica se o retorno da função fetchProduct com o argumento do produto "MLB1405519561" é uma estrutura de dados igual ao objeto produto ', async () => {
+  it('o retorno da função fetchProduct com o argumento do produto "MLB1405519561" é uma estrutura de dados igual ao objeto produto que já está importado no arquivo ', async () => {
     expect(await fetchProduct("MLB1405519561")).toEqual(product);
   });
 

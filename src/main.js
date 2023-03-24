@@ -1,4 +1,5 @@
 import { searchCep } from './helpers/cepFunctions';
+import { getSavedCartIDs } from './helpers/cartFunctions';
 import { fetchProductsList } from './helpers/fetchFunctions';
 import { createProductElement } from './helpers/shopFunctions';
 import './style.css';
@@ -34,6 +35,19 @@ const loadingProducts = async () => {
   }
   removeText();
 };
+
+const getSavedCartProducts = () => {
+  const getSavedCart = getSavedCartIDs();
+  const promisesMap = getSavedCart.map((id) => fetchProduct(id));
+  Promise.all(promisesMap)
+    .then((data) => data.forEach((product) => {
+      const li = createCartProductElement(product);
+      const ol = document.querySelector('.cart__products');
+      ol.appendChild(li);
+    }));
+};
+
 window.onload = () => {
   loadingProducts();
+  getSavedCartProducts();
 };
