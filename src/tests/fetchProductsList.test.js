@@ -23,9 +23,7 @@ describe('Teste a função fetchProductsList', () => {
 	 const functionProducts = await fetchProductsList('computador');
 	 expect(functionProducts).toEqual(computadorSearch);
 	});
-  
-	// it('...', () => {
-	// });
+
 	it('Teste se o retorno da função fetchProductsList com o argumento computador', async () => {
 		const search = await fetchProductsList('computador');
 		expect(search).toEqual(computadorSearch);
