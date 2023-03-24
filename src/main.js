@@ -36,15 +36,17 @@ const loadingProducts = async () => {
   removeText();
 };
 
+// Requisito 9.
 const getSavedCartProducts = () => {
   const getSavedCart = getSavedCartIDs();
   const promisesMap = getSavedCart.map((id) => fetchProduct(id));
-  Promise.all(promisesMap)
-    .then((data) => data.forEach((product) => {
+  const olProducts = document.querySelector('.cart__products');
+  Promise.all(promisesMap).then((data) => {
+    data.forEach((product) => {
       const li = createCartProductElement(product);
-      const ol = document.querySelector('.cart__products');
-      ol.appendChild(li);
-    }));
+      olProducts.appendChild(li);
+    });
+  });
 };
 
 window.onload = () => {
