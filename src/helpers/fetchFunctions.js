@@ -5,8 +5,8 @@ export const fetchProduct = async (id) => {
     throw new Error('ID não informado');
   }
   const response = await fetch(url);
-  const data = await response.json();
-  return data;
+  const productCart = await response.json();
+  return productCart;
 };
 
 export const fetchProductsList = async (QUERY) => {
@@ -16,6 +16,6 @@ export const fetchProductsList = async (QUERY) => {
   }
   const url = 'https://api.mercadolibre.com/sites/MLB/search?q=';
   const response = await fetch(`${url}${QUERY}`);
-  const data = await response.json();
-  return data.results;
+  const productCart = await response.json();
+  return productCart.results;
 };
