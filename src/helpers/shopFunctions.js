@@ -6,6 +6,18 @@ import { fetchProduct } from './fetchFunctions';
 
 // Fique a vontade para modificar o código já escrito e criar suas próprias funções!
 
+// 10° Requisito.
+export const getPrices = () => {
+  const totalPrice = document.querySelector('.total-price');
+  const sectionPrices = document
+    .querySelectorAll('section.cart span.product__price__value');
+  let total = 0;
+  sectionPrices.forEach((price) => {
+    total += Number(price.innerHTML);
+  });
+  totalPrice.innerHTML = total;
+};
+
 /**
  * Função responsável por criar e retornar o elemento de imagem do produto.
  * @param {string} imageSource - URL da imagem.
