@@ -143,7 +143,7 @@ export const createProductElement = ({ id, title, thumbnail, price }) => {
     const cart = document.querySelector('.cart__products');
     const getProduct = createCartProductElement(data);
     cart.appendChild(getProduct);
-    getTotalPrice();
+    totalPrices();
   });
 
   return section;
