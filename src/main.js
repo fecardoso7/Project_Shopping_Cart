@@ -30,7 +30,7 @@ const loadingProducts = async () => {
     const paragraph = document.createElement('p');
     paragraph.innerHTML = 'Algum erro ocorreu, recarregue a página e tente novamente';
     paragraph.classList.add('error');
-    sectionProducts.appendChild(paragraph);
+    products.appendChild(paragraph);
   }
   removeText();
 };
