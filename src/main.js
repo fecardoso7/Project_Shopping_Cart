@@ -1,11 +1,6 @@
 import { searchCep } from './helpers/cepFunctions';
-<<<<<<< HEAD
 import { fetchProductsList } from './helpers/fetchFunctions';
 import { createProductElement } from './helpers/shopFunctions';
-=======
-import { createProductElement } from './helpers/shopFunctions';
-import { fetchProductsList } from './helpers/fetchFunctions';
->>>>>>> 83fa239160b7e205d772fc0a5489d8896d19a362
 import './style.css';
 
 document.querySelector('.cep-button').addEventListener('click', searchCep);
@@ -39,10 +34,6 @@ const loadingProducts = async () => {
   }
   removeText();
 };
-<<<<<<< HEAD
-=======
-
->>>>>>> 83fa239160b7e205d772fc0a5489d8896d19a362
 window.onload = () => {
   loadingProducts();
 };
