@@ -40,11 +40,11 @@ const loadingProducts = async () => {
 const getSavedCartProducts = () => {
   const getSavedCart = getSavedCartIDs();
   const promisesMap = getSavedCart.map((id) => fetchProduct(id));
-  const olProducts = document.querySelector('.cart__products');
+  const cart = document.querySelector('.cart__products');
   Promise.all(promisesMap).then((data) => {
     data.forEach((product) => {
-      const li = createCartProductElement(product);
-      olProducts.appendChild(li);
+      const getProduct = createCartProductElement(product);
+      cart.appendChild(getProduct);
     });
   });
 };
