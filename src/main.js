@@ -1,7 +1,7 @@
 import { searchCep } from './helpers/cepFunctions';
 import { getSavedCartIDs } from './helpers/cartFunctions';
 import { fetchProductsList } from './helpers/fetchFunctions';
-import { createProductElement } from './helpers/shopFunctions';
+import { createProductElement, totalPrices } from './helpers/shopFunctions';
 import './style.css';
 
 document.querySelector('.cep-button').addEventListener('click', searchCep);
@@ -46,6 +46,7 @@ const getSavedCartProducts = () => {
       const getProduct = createCartProductElement(product);
       cart.appendChild(getProduct);
     });
+    totalPrices();
   });
 };
 

@@ -7,7 +7,7 @@ import { fetchProduct } from './fetchFunctions';
 // Fique a vontade para modificar o código já escrito e criar suas próprias funções!
 
 // 10° Requisito.
-export const getPrices = () => {
+export const totalPrices = () => {
   const totalPrice = document.querySelector('.total-price');
   const sectionPrices = document
     .querySelectorAll('section.cart span.product__price__value');
@@ -61,6 +61,7 @@ export const getIdFromProduct = (product) => (
 const removeCartProduct = (li, id) => {
   li.remove();
   removeCartID(id);
+  totalPrices();
 };
 
 /**
@@ -142,6 +143,7 @@ export const createProductElement = ({ id, title, thumbnail, price }) => {
     const cart = document.querySelector('.cart__products');
     const getProduct = createCartProductElement(data);
     cart.appendChild(getProduct);
+    getTotalPrice();
   });
 
   return section;
