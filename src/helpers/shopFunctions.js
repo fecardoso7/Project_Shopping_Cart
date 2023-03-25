@@ -6,18 +6,6 @@ import { fetchProduct } from './fetchFunctions';
 
 // Fique a vontade para modificar o código já escrito e criar suas próprias funções!
 
-// 10° Requisito.
-export const totalPrices = () => {
-  const totalPrice = document.querySelector('.total-price');
-  const sectionPrices = document
-    .querySelectorAll('section.cart span.product__price__value');
-  let total = 0;
-  sectionPrices.forEach((price) => {
-    total += Number(price.innerHTML);
-  });
-  totalPrice.innerHTML = total;
-};
-
 /**
  * Função responsável por criar e retornar o elemento de imagem do produto.
  * @param {string} imageSource - URL da imagem.
@@ -61,7 +49,6 @@ export const getIdFromProduct = (product) => (
 const removeCartProduct = (li, id) => {
   li.remove();
   removeCartID(id);
-  totalPrices();
 };
 
 /**
@@ -140,10 +127,9 @@ export const createProductElement = ({ id, title, thumbnail, price }) => {
   cartButton.addEventListener('click', async () => {
     saveCartID(id);
     const data = await fetchProduct(id);
-    const cart = document.querySelector('.cart__products');
+    const ol = document.querySelector('.cart__products');
     const getProduct = createCartProductElement(data);
-    cart.appendChild(getProduct);
-    totalPrices();
+    ol.appendChild(getProduct);
   });
 
   return section;

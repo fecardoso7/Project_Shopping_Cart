@@ -1,7 +1,7 @@
 import { searchCep } from './helpers/cepFunctions';
 import { getSavedCartIDs } from './helpers/cartFunctions';
-import { fetchProductsList } from './helpers/fetchFunctions';
-import { createProductElement, totalPrices } from './helpers/shopFunctions';
+import { fetchProductsList, fetchProduct } from './helpers/fetchFunctions';
+import { createProductElement, createCartProductElement } from './helpers/shopFunctions';
 import './style.css';
 
 document.querySelector('.cep-button').addEventListener('click', searchCep);
@@ -40,13 +40,12 @@ const loadingProducts = async () => {
 const getSavedCartProducts = () => {
   const getSavedCart = getSavedCartIDs();
   const promisesMap = getSavedCart.map((id) => fetchProduct(id));
-  const cart = document.querySelector('.cart__products');
+  const ol = document.querySelector('.cart__products');
   Promise.all(promisesMap).then((data) => {
     data.forEach((product) => {
       const getProduct = createCartProductElement(product);
-      cart.appendChild(getProduct);
+      ol.appendChild(getProduct);
     });
-    totalPrices();
   });
 };
 
